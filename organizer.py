@@ -1,0 +1,69 @@
+from pathlib import Path
+import shutil
+
+categories = {
+    ".jpg": "images",
+    ".jpeg": "images",
+    ".bmp": "images",
+    ".ico": "images",
+    ".png": "images",
+    ".webp": "images",
+    ".avif": "images",
+    ".gif": "images",
+    ".svg": "images",
+    ".mp4": "videos",
+    ".mov": "videos",
+    ".avi": "videos",
+    ".webm": "videos",
+    ".pdf": "documents",
+    ".txt": "documents",
+    ".doc": "documents",
+    ".docx": "documents",
+    ".xlsx": "documents",
+    ".odt": "documents",
+    ".mp3": "audio",
+    ".wav": "audio",
+    ".flac": "audio",
+    ".ogg": "audio",
+    ".zip": "archives",
+    ".7z": "archives",
+    ".rar": "archives",
+    ".tar": "archives",
+    ".gz": "archives",
+    ".json": "data",
+    ".xml": "data"
+}
+
+print("================================")
+print("        FILE ORGANIZER          ")
+print("================================")
+
+def main():
+    directory = Path(input("Enter your directory: "))
+
+    organize_directory(directory)
+
+def organize_directory(directory):
+    organized = False
+
+    if directory.exists() and directory.is_dir():
+        for path in directory.iterdir():
+            if path.is_file():
+                if path.suffix in categories:
+                    category = categories[path.suffix]
+                    destination = directory / category
+                    destination.mkdir(exist_ok=True)
+                    
+                    # Move the file here
+                    shutil.move(path, destination)
+                    organized = True
+
+        if not organized:
+            print("Already organized")
+        #else: 
+            #print("Path exist, but it isnt a directory")
+    else:
+        print("Directory not Found")
+
+if __name__ == "__main__":
+    main()
