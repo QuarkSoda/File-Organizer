@@ -2,11 +2,26 @@ import customtkinter as ctk
 from tkinter import filedialog
 from organizer import organize_directory
 from pathlib import Path
+import sys
+import os
+
+def resource_path(relative_path):
+    """Get correct path whether running as .py or as a bundled .exe"""
+    try:
+        base_path = sys._MEIPASS
+    except AttributeError:
+        base_path = os.path.abspath(".")
+    return os.path.join(base_path, relative_path)
+
+
+app = ctk.CTk()
 
 app = ctk.CTk()
 
 app.title("File Organizer")
-app.iconbitmap("organizericon.ico")
+app.iconbitmap(resource_path("organizericon.ico"))
+
+#app.iconbitmap("organizericon.ico")
 
 
 window_width = 600
