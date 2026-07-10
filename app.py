@@ -6,7 +6,7 @@ from pathlib import Path
 app = ctk.CTk()
 
 app.title("File Organizer")
-app.iconbitmap("Organizericon.ico")
+app.iconbitmap("organizericon.ico")
 
 
 window_width = 600
