@@ -54,11 +54,11 @@ def organize_directory(directory):
                     organized = True
 
         if not organized:
-            print("Already organized")
+            return print("Already organized")
         #else: 
             #print("Path exist, but it isnt a directory")
     else:
-        print("Directory not Found")
+        return print("Directory not Found")
 
 def main():
     directory = Path(input("Enter your directory: "))

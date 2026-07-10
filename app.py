@@ -1,5 +1,7 @@
 import customtkinter as ctk
-
+from tkinter import filedialog
+from organizer import organize_directory
+from pathlib import Path
 
 app = ctk.CTk()
 
@@ -40,13 +42,43 @@ folder_frame.pack(fill="x")
 folder_entry = ctk.CTkEntry(folder_frame, placeholder_text= "Choose your Folder:...")
 folder_entry.pack(side="left", fill="x", expand=True, padx=(10, 5), pady=5)
 
-browse_button = ctk.CTkButton(folder_frame, text="Browse",)
+def browse_folder():
+    folder = filedialog.askdirectory()
+
+    if not folder:
+        return
+    folder_entry.delete(0, "end")
+    folder_entry.insert(0, folder)
+
+browse_button = ctk.CTkButton(
+    folder_frame, 
+    text="Browse", 
+    command=browse_folder
+)
+
 browse_button.pack(side="right", padx=(5,10), pady=5)
 
-organize_button = ctk.CTkButton(app, text="Organize")
+def organize_files():
+    folder = folder_entry.get()
+
+    if not folder:
+        status_label.configure(text="please select a folder.")
+        return
+    
+    directory = Path(folder)
+    organize_directory(directory)
+    status_label.configure(text="Files Organized")
+
+
+
+organize_button = ctk.CTkButton(
+    app, 
+    text="Organize",
+    command=organize_files
+)
 organize_button.pack(pady=20)
 
-status_label = ctk.CTkLabel(app, text="Ready")
+status_label = ctk.CTkLabel(app, text="Status: Ready")
 status_label.pack()
 
 app.mainloop()
