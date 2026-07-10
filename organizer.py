@@ -34,14 +34,9 @@ categories = {
     ".xml": "data"
 }
 
-print("================================")
-print("        FILE ORGANIZER          ")
-print("================================")
-
-def main():
-    directory = Path(input("Enter your directory: "))
-
-    organize_directory(directory)
+#print("================================")
+#print("        FILE ORGANIZER          ")
+#print("================================")
 
 def organize_directory(directory):
     organized = False
@@ -64,6 +59,11 @@ def organize_directory(directory):
             #print("Path exist, but it isnt a directory")
     else:
         print("Directory not Found")
+
+def main():
+    directory = Path(input("Enter your directory: "))
+
+    organize_directory(directory)
 
 if __name__ == "__main__":
     main()
