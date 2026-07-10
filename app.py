@@ -6,6 +6,7 @@ from pathlib import Path
 app = ctk.CTk()
 
 app.title("File Organizer")
+app.iconbitmap("Organizericon.ico")
 
 
 window_width = 600
@@ -62,14 +63,24 @@ def organize_files():
     folder = folder_entry.get()
 
     if not folder:
-        status_label.configure(text="please select a folder.")
+        status_label.configure(
+            text="⚠ Please select a folder.",
+            text_color="orange"
+        )
         return
-    
-    directory = Path(folder)
-    organize_directory(directory)
-    status_label.configure(text="Files Organized")
 
+    success, message = organize_directory(Path(folder))
 
+    if success:
+        status_label.configure(
+            text=f"✓ {message}",
+            text_color="green"
+        )
+    else:
+        status_label.configure(
+            text=f"✗ {message}",
+            text_color="red"
+        )
 
 organize_button = ctk.CTkButton(
     app, 
@@ -78,7 +89,12 @@ organize_button = ctk.CTkButton(
 )
 organize_button.pack(pady=20)
 
-status_label = ctk.CTkLabel(app, text="Status: Ready")
-status_label.pack()
+status_label = ctk.CTkLabel(
+    app,
+    text="Ready",
+    font=ctk.CTkFont(size=16, weight="bold"),
+    text_color="lightblue"
+)
+status_label.pack(pady=10)
 
 app.mainloop()
